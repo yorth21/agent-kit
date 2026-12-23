@@ -1,0 +1,10 @@
+or {
+  `useEffect($args)`,
+  `React.useEffect($args)`,
+  `useLayoutEffect($args)`,
+  `React.useLayoutEffect($args)`,
+  `useInsertionEffect($args)`,
+  `React.useInsertionEffect($args)`
+} as $call where {
+  register_diagnostic(span=$call, message="Effects only synchronize with an external system (listeners, timers, focus, storage). Derive the value while rendering, run event logic in the handler or the mutation callbacks (onMutate, onSuccess, onSettled), reset state with a key on the component, and load server data in the route loader.")
+}

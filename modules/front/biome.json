@@ -1,0 +1,123 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": false },
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/playwright-report",
+      "!**/test-results",
+      "!**/verify-evidence",
+      "!**/.tanstack",
+      "!src/api/generated",
+      "!src/routeTree.gen.ts"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "asNeeded",
+      "trailingCommas": "es5"
+    }
+  },
+  "css": {
+    "parser": { "tailwindDirectives": true },
+    "formatter": { "enabled": true }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noRestrictedElements": {
+          "level": "error",
+          "options": {
+            "elements": {
+              "select": "Use the shadcn Select from components/ui/select, never the native select."
+            }
+          }
+        }
+      },
+      "style": {
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "fetch": "HTTP goes through the generated client in src/api/generated. src/lib/api.ts is the only place that calls fetch."
+            }
+          }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "axios": "No axios. Use the generated client in src/api/generated.",
+              "zustand": "No client-side global store. Server state is TanStack Query.",
+              "@tanstack/react-table": {
+                "importNames": ["useReactTable"],
+                "message": "Never the v8 useReactTable. Use the shared useDataTable hook."
+              },
+              "react": {
+                "importNames": [
+                  "useEffect",
+                  "useLayoutEffect",
+                  "useInsertionEffect"
+                ],
+                "message": "Effects only synchronize with an external system. Derive while rendering, use the event handler or mutation callbacks, key the component, or load in the route loader."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": { "source": { "organizeImports": "on" } }
+  },
+  "overrides": [
+    {
+      "includes": ["src/lib/api.ts"],
+      "linter": { "rules": { "style": { "noRestrictedGlobals": "off" } } }
+    },
+    {
+      "includes": ["src/components/ui/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useFocusableInteractive": "off",
+            "useKeyWithClickEvents": "off",
+            "useSemanticElements": "off",
+            "noLabelWithoutControl": "off"
+          },
+          "suspicious": { "noArrayIndexKey": "off" },
+          "correctness": { "useExhaustiveDependencies": "off" }
+        }
+      }
+    }
+  ],
+  "plugins": [
+    {
+      "path": "./biome-plugins/no-use-effect.grit",
+      "includes": ["src/**"]
+    },
+    {
+      "path": "./biome-plugins/no-comments.js",
+      "includes": [
+        "src/**",
+        "e2e/**",
+        "!src/components/ui/**",
+        "!src/api/generated/**",
+        "!src/routeTree.gen.ts"
+      ]
+    }
+  ]
+}
