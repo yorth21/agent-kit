@@ -1,0 +1,13 @@
+---
+name: verify-{{app}}
+description: Prove a {{AppName}} front end change in the running app with reviewable evidence. Use after changing anything in the front end source (a screen, a form, a shared component, a route or guard), when asked to verify, check in the browser, take a screenshot, or when you need the name of a screen or control.
+---
+
+# Verify {{AppName}}
+
+1. Read `docs/verification/README.md` (Launch, Doctor, Drive, Evidence, Cleanup, and what to run per kind of change).
+2. Read `docs/verification/features/<id>.md` of the feature you changed and `docs/verification/features/README.md` for shared names.
+3. From the front end folder: `npm run verify:doctor`, `npm run verify -- --feature <id>` BEFORE the change, the change, then the same command AFTER (and `--role <other>` when the screen differs by role). LOOK at the screenshots of what changed: a pass is not a visual check. Drive the changed behavior by hand, then run the single e2e spec of the feature.
+4. Report the evidence directory (`verify-evidence/<timestamp>/`), the `report.md` table and what you drove by hand.
+
+Never kill a process you did not start. Do not duplicate the procedure here: the docs are the source.
