@@ -4,7 +4,7 @@ Each one: what went wrong, how it was found, the fix, and the check that stops i
 
 ## 1. Effects that should not be effects
 
-**Problem.** Pages adopted server data inside `useEffect`: load a package, then copy it into state. On reload the effect ran again, and a menu that should be added once could be added twice.
+**Problem.** Pages adopted server data inside `useEffect`: load a package, then copy it into state, or add a menu from a deep link. Effects run on mount and on reload, so each one had to guard against running again.
 
 **Found by.** An audit of every effect: 26 in total.
 
@@ -20,6 +20,8 @@ Each one: what went wrong, how it was found, the fix, and the check that stops i
 The ones that stayed (six files) are real synchronization with something outside React: a toolbar flush on unmount, the theme listener, a keyboard shortcut, focus on mount, a timer cleanup.
 
 **Check.** A Biome plugin fails any `useEffect`, `useLayoutEffect`, `useInsertionEffect`, and an import ban covers `react`. The six legitimate ones are listed by file with a reason. New files get no exemption.
+
+Illustrative pattern (not copied from the project):
 
 ```tsx
 useEffect(() => {

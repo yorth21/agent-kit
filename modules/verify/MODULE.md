@@ -34,4 +34,4 @@ A pass means the screen loads healthy. It does not mean it looks right: someone 
 
 ## Works on Windows, macOS and Linux
 
-Everything is Node and Playwright, so the commands are the same on the three systems. Only the way you start the app differs (see `modules/release/dev.sh` and `dev.ps1`) and where `psql` comes from (see `docs/cross-platform.md`).
+Everything is Node and Playwright, so the commands are the same on the three systems. Only the way you start the app differs (see `modules/release/dev.sh` and `dev.ps1`) and where `psql` comes from (see `docs/cross-platform.md` in the kit repository, not in the target project).

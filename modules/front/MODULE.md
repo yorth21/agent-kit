@@ -41,4 +41,40 @@ Delete the rows your project does not want. Keep the effect and comment rules: t
 
 ## Legitimate effects
 
-Listeners, timers, focus on mount, storage, and cleanup of those. List each file in `biome.json` under the plugin's `includes` with a `!` prefix and under an `overrides` entry that re-adds only the `react` import ban removal, and write one line about why in `docs/frontend-conventions.md`. New files get no exemption.
+Listeners, timers, focus on mount, storage, and cleanup of those. A legitimate file needs two changes in `biome.json`, and one line in `docs/frontend-conventions.md` saying why. New files get no exemption.
+
+1. Exclude the file from the plugin, with a `!` entry in the plugin's `includes`:
+
+```json
+{
+  "path": "./biome-plugins/no-use-effect.grit",
+  "includes": ["src/**", "!src/hooks/use-mobile.ts"]
+}
+```
+
+2. Add an `overrides` entry for the same file that repeats the `noRestrictedImports` rule **without** the `react` entry (an override replaces the options, it does not merge them), so the other bans (axios, zustand, `useReactTable`) still apply:
+
+```json
+{
+  "includes": ["src/hooks/use-mobile.ts"],
+  "linter": {
+    "rules": {
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "axios": "No axios. Use the generated client in src/api/generated.",
+              "zustand": "No client-side global store. Server state is TanStack Query.",
+              "@tanstack/react-table": {
+                "importNames": ["useReactTable"],
+                "message": "Never the v8 useReactTable. Use the shared useDataTable hook."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```

@@ -55,7 +55,7 @@ You can also install one module by hand: open `modules/<name>/MODULE.md`. Each o
 
 Errors that happened in the source project, and the check that now stops them. More in [docs/examples.md](docs/examples.md).
 
-**An effect that ran too often.** The editor loaded a package inside `useEffect`. A page reload could add the same menu twice. The effect became a route loader, and a test pins the reload case. The `front` module now fails the build on any new `useEffect`, so the next one is a decision, not a habit.
+**An effect that ran too often.** The editor loaded a package and adopted a deep-link menu inside `useEffect`. Both moved to the route loader, and a test now pins the reload case (a reload of an entry whose package already has the menu adds nothing). The `front` module now fails the build on any new `useEffect`, so the next one is a decision, not a habit.
 
 **A table 1442 px wide on a 1280 px screen.** A shared table cell had `whitespace-nowrap`. The smoke test passed, because the page loaded without errors. A person looking at the screenshot saw the problem. The fix was one class, and `verify` now checks horizontal overflow and clipped content on every screen.
 
