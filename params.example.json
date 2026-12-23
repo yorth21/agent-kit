@@ -1,0 +1,14 @@
+{
+  "app": "my-app",
+  "AppName": "My App",
+  "Namespace": "MyApp.Api",
+  "DbContext": "AppDbContext",
+  "ApiProject": "backend/MyApp.Api",
+  "ApiAssembly": "MyApp.Api",
+  "Runtime": "linux-x64",
+  "CONVENTIONS_DOC": "docs/frontend-conventions.md",
+  "VERIFY_DOC": "docs/verification/README.md",
+  "API_START": "dotnet run --project backend/MyApp.Api",
+  "API_READY": "Now listening on: http://localhost:5000",
+  "BASE_URL": "http://localhost:5173"
+}
