@@ -1,0 +1,9 @@
+## Working agreements
+
+- Keep implementations quick. Test only the wiring of what you add; run the affected tests while iterating, the whole suite once before closing ({{CONVENTIONS_DOC}}, "Testing budget").
+- A correction given twice becomes a check (a lint rule, a type or a test) and a row in "Rule enforcement" of {{CONVENTIONS_DOC}}. It does not become another line of prose.
+- To prove a front end change, run it in the real app: {{VERIFY_DOC}}.
+- Do inline what is bounded. Delegate only long or parallel work, and review the diff of whatever a helper returns: helpers sometimes reformat files they were not asked to touch.
+- Large work gets a feature file in `odd/tasks/<feature>.md` (see `odd/tasks/_template.md`) before the first edit. Small work does not.
+- One commit per reviewable unit (about 400 changed lines at most), with its tests and docs. Conventional Commit messages.
+- Never commit secrets, `.env` files or credentials. Development credentials live in the docs only when they are throwaway.
